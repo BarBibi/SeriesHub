@@ -15,6 +15,7 @@ import com.example.serieshub.ui.adapter.SeriesAdapter
 import com.example.serieshub.ui.viewmodel.FavoritesViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import androidx.navigation.fragment.findNavController
 
 @AndroidEntryPoint
 class FavoritesFragment : Fragment() {
@@ -43,8 +44,8 @@ class FavoritesFragment : Fragment() {
     private fun setupRecyclerView() {
         seriesAdapter = SeriesAdapter(
             onShowClicked = { show ->
-                // TODO: Navigate to DetailsFragment (Next Stage)
-                Toast.makeText(requireContext(), "Clicked: ${show.name}", Toast.LENGTH_SHORT).show()
+                val action = FavoritesFragmentDirections.actionFavoritesFragmentToDetailsFragment(show.id)
+                findNavController().navigate(action)
             },
             onFavoriteClicked = { show ->
                 viewModel.removeFromFavorites(show)

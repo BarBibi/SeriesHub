@@ -9,12 +9,30 @@
         android:id="@+id/searchFragment"
         android:name="com.example.serieshub.ui.search.SearchFragment"
         android:label="Search"
-        tools:layout="@layout/fragment_search" />
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_searchFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/favoritesFragment"
         android:name="com.example.serieshub.ui.favorites.FavoritesFragment"
         android:label="Favorites"
-        tools:layout="@layout/fragment_favorites" />
+        tools:layout="@layout/fragment_favorites">
+        <action
+            android:id="@+id/action_favoritesFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailsFragment"
+        android:name="com.example.serieshub.ui.details.DetailsFragment"
+        android:label="Show Details"
+        tools:layout="@layout/fragment_details">
+        <argument
+            android:name="showId"
+            app:argType="integer" />
+    </fragment>
 
 </navigation>
