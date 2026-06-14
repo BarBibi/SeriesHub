@@ -7,15 +7,14 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import com.example.serieshub.databinding.FragmentSearchBinding
 import com.example.serieshub.ui.adapter.SeriesAdapter
 import com.example.serieshub.ui.viewmodel.SearchViewModel
+import com.example.serieshub.utils.Error
+import com.example.serieshub.utils.Loading
+import com.example.serieshub.utils.Success
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
-import androidx.navigation.fragment.findNavController
 
 @AndroidEntryPoint
 class SearchFragment : Fragment() {
@@ -63,24 +62,22 @@ class SearchFragment : Fragment() {
     }
 
     private fun observeViewModel() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    viewModel.searchResults.collect { shows ->
-                        seriesAdapter.submitList(shows)
-                    }
+        viewModel.searchResults.observe(viewLifecycleOwner) { resource ->
+            when (resource.status) {
+                is Loading -> {
+                    binding.progressBar.visibility = View.VISIBLE
                 }
-                launch {
-                    viewModel.isLoading.collect { isLoading ->
-                        binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
-                    }
+                is Success -> {
+                    binding.progressBar.visibility = View.GONE
+                    seriesAdapter.submitList(resource.status.data ?: emptyList())
                 }
-                launch {
-                    viewModel.errorMessage.collect { error ->
-                        error?.let {
-                            Toast.makeText(requireContext(), it, Toast.LENGTH_LONG).show()
-                        }
-                    }
+                is Error -> {
+                    binding.progressBar.visibility = View.GONE
+                    Toast.makeText(
+                        requireContext(),
+                        resource.status.message,
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }

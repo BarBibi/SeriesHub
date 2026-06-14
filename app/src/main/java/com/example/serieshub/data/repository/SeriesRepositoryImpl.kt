@@ -1,60 +1,37 @@
 package com.example.serieshub.data.repository
 
+import androidx.lifecycle.LiveData
 import com.example.serieshub.data.local.dao.ShowDao
 import com.example.serieshub.data.local.entity.ShowEntity
-import com.example.serieshub.data.remote.TvMazeApi
-import com.example.serieshub.data.remote.model.Episode
-import com.example.serieshub.data.remote.model.SearchResponseItem
-import com.example.serieshub.data.remote.model.Show
-import kotlinx.coroutines.flow.Flow
+import com.example.serieshub.data.remote.SeriesRemoteDataSource
+import com.example.serieshub.utils.Resource
+import com.example.serieshub.utils.performFetchingAndSaving
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class SeriesRepositoryImpl @Inject constructor(
-    private val api: TvMazeApi,
-    private val dao: ShowDao
+    private val remoteDataSource: SeriesRemoteDataSource,
+    private val localDataSource: ShowDao
 ) : SeriesRepository {
+    // Note: To fully utilize performFetchingAndSaving, network responses must be mapped
+    // to Room Entities. The implementation below requires adapting TVMaze API data
+    // to your Local DB structures or modifying the UI to observe this specific LiveData pattern.
 
-    override suspend fun searchShows(query: String): Result<List<SearchResponseItem>> {
-        return try {
-            val response = api.searchShows(query)
-            Result.success(response)
-        } catch (e: Exception) {
-            // Catches network errors (e.g., No Internet connection)
-            Result.failure(e)
-        }
-    }
+    override fun getFavoriteShows(): LiveData<List<ShowEntity>> = localDataSource.getFavoriteShows()
 
-    override suspend fun getShowDetails(id: Int): Result<Show> {
-        return try {
-            val response = api.getShowDetails(id)
-            Result.success(response)
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    override suspend fun getShowEpisodes(id: Int): Result<List<Episode>> {
-        return try {
-            val response = api.getShowEpisodes(id)
-            Result.success(response)
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    override fun getFavoriteShows(): Flow<List<ShowEntity>> {
-        return dao.getFavoriteShows()
-    }
-
-    override fun isFavorite(showId: Int): Flow<Boolean> {
-        return dao.isFavorite(showId)
-    }
+    override fun isFavorite(showId: Int): LiveData<Boolean> = localDataSource.isFavorite(showId)
 
     override suspend fun addShowToFavorites(show: ShowEntity) {
-        dao.insertShow(show)
+        localDataSource.insertShow(show)
     }
 
     override suspend fun removeShowFromFavorites(show: ShowEntity) {
-        dao.deleteShow(show)
+        localDataSource.deleteShow(show)
     }
+
+    // Abstracted direct network calls using the updated RemoteDataSource
+    override suspend fun searchShows(query: String) = remoteDataSource.searchShows(query)
+    override suspend fun getShowDetails(id: Int) = remoteDataSource.getShowDetails(id)
+    override suspend fun getShowEpisodes(id: Int) = remoteDataSource.getShowEpisodes(id)
 }

@@ -1,14 +1,15 @@
 package com.example.serieshub.ui.viewmodel
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.serieshub.data.remote.model.Episode
 import com.example.serieshub.data.remote.model.Show
 import com.example.serieshub.data.repository.SeriesRepository
+import com.example.serieshub.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -20,11 +21,11 @@ class DetailsViewModel @Inject constructor(
 
     private val showId: Int = savedStateHandle.get<Int>("showId") ?: 0
 
-    private val _showDetails = MutableStateFlow<Show?>(null)
-    val showDetails: StateFlow<Show?> = _showDetails
+    private val _showDetails = MutableLiveData<Resource<Show>>()
+    val showDetails: LiveData<Resource<Show>> = _showDetails
 
-    private val _episodes = MutableStateFlow<List<Episode>>(emptyList())
-    val episodes: StateFlow<List<Episode>> = _episodes
+    private val _episodes = MutableLiveData<Resource<List<Episode>>>()
+    val episodes: LiveData<Resource<List<Episode>>> = _episodes
 
     init {
         fetchShowData()
@@ -34,15 +35,13 @@ class DetailsViewModel @Inject constructor(
         if (showId == 0) return
 
         viewModelScope.launch {
-            repository.getShowDetails(showId).onSuccess { show ->
-                _showDetails.value = show
-            }
+            _showDetails.value = Resource.loading()
+            _showDetails.value = repository.getShowDetails(showId)
         }
 
         viewModelScope.launch {
-            repository.getShowEpisodes(showId).onSuccess { epList ->
-                _episodes.value = epList
-            }
+            _episodes.value = Resource.loading()
+            _episodes.value = repository.getShowEpisodes(showId)
         }
     }
 }

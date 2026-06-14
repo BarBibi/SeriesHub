@@ -1,13 +1,17 @@
 package com.example.serieshub.ui.viewmodel
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.serieshub.data.local.entity.ShowEntity
 import com.example.serieshub.data.repository.SeriesRepository
 import com.example.serieshub.ui.model.ShowUiModel
+import com.example.serieshub.utils.Error
+import com.example.serieshub.utils.Loading
+import com.example.serieshub.utils.Resource
+import com.example.serieshub.utils.Success
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -16,39 +20,38 @@ class SearchViewModel @Inject constructor(
     private val repository: SeriesRepository
 ) : ViewModel() {
 
-    private val _searchResults = MutableStateFlow<List<ShowUiModel>>(emptyList())
-    val searchResults: StateFlow<List<ShowUiModel>> = _searchResults
-
-    private val _isLoading = MutableStateFlow(false)
-    val isLoading: StateFlow<Boolean> = _isLoading
-
-    private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage
+    private val _searchResults = MutableLiveData<Resource<List<ShowUiModel>>>()
+    val searchResults: LiveData<Resource<List<ShowUiModel>>> = _searchResults
 
     fun searchShows(query: String) {
         if (query.isBlank()) return
 
-        viewModelScope.launch {
-            _isLoading.value = true
-            _errorMessage.value = null
+        // Notify UI that loading has started
+        _searchResults.value = Resource.loading()
 
+        viewModelScope.launch {
             val result = repository.searchShows(query)
-            result.onSuccess { items ->
-                val uiModels = items.map { item ->
-                    ShowUiModel(
-                        id = item.show.id,
-                        name = item.show.name,
-                        summary = item.show.summary,
-                        imageUrl = item.show.image?.medium,
-                        isFavorite = false // Simplified: default to false for search results initially
+
+            when (result.status) {
+                is Success -> {
+                    val uiModels = result.status.data?.map { item ->
+                        ShowUiModel(
+                            id = item.show.id,
+                            name = item.show.name,
+                            summary = item.show.summary,
+                            imageUrl = item.show.image?.medium,
+                            isFavorite = false // Simplified logic for search
+                        )
+                    } ?: emptyList()
+                    _searchResults.value = Resource.success(uiModels)
+                }
+                is Error -> {
+                    _searchResults.value = Resource.error(
+                        result.status.message ?: "Failed to fetch search results"
                     )
                 }
-                _searchResults.value = uiModels
-            }.onFailure {
-                _errorMessage.value = it.localizedMessage ?: "Failed to fetch data."
+                is Loading -> { /* Ignored here as we handle it before the coroutine */ }
             }
-
-            _isLoading.value = false
         }
     }
 
@@ -65,11 +68,6 @@ class SearchViewModel @Inject constructor(
                 repository.removeShowFromFavorites(entity)
             } else {
                 repository.addShowToFavorites(entity)
-            }
-
-            // Optimistic UI update
-            _searchResults.value = _searchResults.value.map {
-                if (it.id == show.id) it.copy(isFavorite = !it.isFavorite) else it
             }
         }
     }

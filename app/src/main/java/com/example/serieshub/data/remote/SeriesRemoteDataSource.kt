@@ -1,0 +1,13 @@
+package com.example.serieshub.data.remote
+
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class SeriesRemoteDataSource @Inject constructor(
+    private val api: TvMazeApi
+) : BaseDataSource() {
+    suspend fun searchShows(query: String) = getResult { api.searchShows(query) }
+    suspend fun getShowDetails(id: Int) = getResult { api.getShowDetails(id) }
+    suspend fun getShowEpisodes(id: Int) = getResult { api.getShowEpisodes(id) }
+}
