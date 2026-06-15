@@ -9,6 +9,7 @@ import com.example.serieshub.utils.Resource
 
 interface SeriesRepository {
     // Remote API calls
+    suspend fun getShows(): Resource<List<Show>>
     suspend fun searchShows(query: String): Resource<List<SearchResponseItem>>
     suspend fun getShowDetails(id: Int): Resource<Show>
     suspend fun getShowEpisodes(id: Int): Resource<List<Episode>>

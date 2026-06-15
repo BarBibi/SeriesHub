@@ -35,4 +35,14 @@
             app:argType="integer" />
     </fragment>
 
+    <fragment
+        android:id="@+id/moodFragment"
+        android:name="com.example.serieshub.ui.mood.MoodFragment"
+        android:label="Mood"
+        tools:layout="@layout/fragment_mood">
+        <action
+            android:id="@+id/action_moodFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+
 </navigation>

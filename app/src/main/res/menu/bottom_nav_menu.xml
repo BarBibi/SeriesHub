@@ -8,4 +8,8 @@
         android:id="@+id/favoritesFragment"
         android:icon="@android:drawable/btn_star"
         android:title="Favorites" />
+    <item
+        android:id="@+id/moodFragment"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="Mood" />
 </menu>

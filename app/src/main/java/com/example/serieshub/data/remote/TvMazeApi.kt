@@ -9,6 +9,9 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface TvMazeApi {
+    @GET("shows")
+    suspend fun getShows(@Query("page") page: Int = 0): Response<List<Show>>
+
     @GET("search/shows")
     suspend fun searchShows(@Query("q") query: String): Response<List<SearchResponseItem>>
 

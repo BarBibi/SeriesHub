@@ -7,6 +7,7 @@ import javax.inject.Singleton
 class SeriesRemoteDataSource @Inject constructor(
     private val api: TvMazeApi
 ) : BaseDataSource() {
+    suspend fun getShows() = getResult { api.getShows() }
     suspend fun searchShows(query: String) = getResult { api.searchShows(query) }
     suspend fun getShowDetails(id: Int) = getResult { api.getShowDetails(id) }
     suspend fun getShowEpisodes(id: Int) = getResult { api.getShowEpisodes(id) }

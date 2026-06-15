@@ -31,6 +31,7 @@ class SeriesRepositoryImpl @Inject constructor(
     }
 
     // Abstracted direct network calls using the updated RemoteDataSource
+    override suspend fun getShows() = remoteDataSource.getShows()
     override suspend fun searchShows(query: String) = remoteDataSource.searchShows(query)
     override suspend fun getShowDetails(id: Int) = remoteDataSource.getShowDetails(id)
     override suspend fun getShowEpisodes(id: Int) = remoteDataSource.getShowEpisodes(id)

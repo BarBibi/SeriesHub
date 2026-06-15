@@ -11,6 +11,9 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
+        app:endIconMode="custom"
+        app:endIconDrawable="@android:drawable/ic_btn_speak_now"
+        app:endIconContentDescription="Voice Search"
         app:layout_constraintEnd_toStartOf="@+id/btnSearch"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">

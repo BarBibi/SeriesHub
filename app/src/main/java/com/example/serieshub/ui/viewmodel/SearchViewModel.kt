@@ -1,6 +1,7 @@
 package com.example.serieshub.ui.viewmodel
 
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -20,14 +21,73 @@ class SearchViewModel @Inject constructor(
     private val repository: SeriesRepository
 ) : ViewModel() {
 
-    private val _searchResults = MutableLiveData<Resource<List<ShowUiModel>>>()
-    val searchResults: LiveData<Resource<List<ShowUiModel>>> = _searchResults
+    private val _searchResource = MutableLiveData<Resource<List<ShowUiModel>>>()
+    private val favoriteShows = repository.getFavoriteShows()
+
+    val searchResults = MediatorLiveData<Resource<List<ShowUiModel>>>().apply {
+        addSource(_searchResource) { resource ->
+            value = combineSearchAndFavorites(resource, favoriteShows.value)
+        }
+        addSource(favoriteShows) { favorites ->
+            value = combineSearchAndFavorites(_searchResource.value, favorites)
+        }
+    }
+
+    private fun combineSearchAndFavorites(
+        searchResource: Resource<List<ShowUiModel>>?,
+        favorites: List<ShowEntity>?
+    ): Resource<List<ShowUiModel>> {
+        if (searchResource == null) return Resource.loading()
+        if (searchResource.status !is Success) return searchResource
+
+        val favoriteIds = favorites?.map { it.id }?.toSet() ?: emptySet()
+        val updatedShows = searchResource.status.data?.map { show ->
+            show.copy(isFavorite = favoriteIds.contains(show.id))
+        } ?: emptyList()
+
+        return Resource.success(updatedShows)
+    }
+
+    init {
+        fetchDefaultShows()
+    }
+
+    private fun fetchDefaultShows() {
+        _searchResource.value = Resource.loading()
+
+        viewModelScope.launch {
+            val result = repository.getShows()
+
+            when (result.status) {
+                is Success -> {
+                    val uiModels = result.status.data?.map { show ->
+                        ShowUiModel(
+                            id = show.id,
+                            name = show.name,
+                            summary = show.summary,
+                            imageUrl = show.image?.medium,
+                            isFavorite = false
+                        )
+                    } ?: emptyList()
+                    _searchResource.value = Resource.success(uiModels)
+                }
+                is Error -> {
+                    _searchResource.value = Resource.error(
+                        result.status.message ?: "Failed to fetch shows"
+                    )
+                }
+                is Loading -> { }
+            }
+        }
+    }
 
     fun searchShows(query: String) {
-        if (query.isBlank()) return
+        if (query.isBlank()) {
+            fetchDefaultShows()
+            return
+        }
 
-        // Notify UI that loading has started
-        _searchResults.value = Resource.loading()
+        _searchResource.value = Resource.loading()
 
         viewModelScope.launch {
             val result = repository.searchShows(query)
@@ -40,17 +100,17 @@ class SearchViewModel @Inject constructor(
                             name = item.show.name,
                             summary = item.show.summary,
                             imageUrl = item.show.image?.medium,
-                            isFavorite = false // Simplified logic for search
+                            isFavorite = false
                         )
                     } ?: emptyList()
-                    _searchResults.value = Resource.success(uiModels)
+                    _searchResource.value = Resource.success(uiModels)
                 }
                 is Error -> {
-                    _searchResults.value = Resource.error(
+                    _searchResource.value = Resource.error(
                         result.status.message ?: "Failed to fetch search results"
                     )
                 }
-                is Loading -> { /* Ignored here as we handle it before the coroutine */ }
+                is Loading -> { }
             }
         }
     }

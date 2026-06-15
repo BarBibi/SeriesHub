@@ -15,6 +15,11 @@ import com.example.serieshub.utils.Error
 import com.example.serieshub.utils.Loading
 import com.example.serieshub.utils.Success
 import dagger.hilt.android.AndroidEntryPoint
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.result.contract.ActivityResultContracts
 
 @AndroidEntryPoint
 class SearchFragment : Fragment() {
@@ -24,6 +29,17 @@ class SearchFragment : Fragment() {
 
     private val viewModel: SearchViewModel by viewModels()
     private lateinit var seriesAdapter: SeriesAdapter
+    private val speechRecognizerLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val spokenText = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.get(0)
+            if (!spokenText.isNullOrBlank()) {
+                binding.etSearch.setText(spokenText)
+                viewModel.searchShows(spokenText)
+            }
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -58,6 +74,20 @@ class SearchFragment : Fragment() {
         binding.btnSearch.setOnClickListener {
             val query = binding.etSearch.text.toString()
             viewModel.searchShows(query)
+        }
+
+        binding.tilSearch.setEndIconOnClickListener {
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak now to search...")
+                // Force the recognizer to use English
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
+            }
+            try {
+                speechRecognizerLauncher.launch(intent)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(requireContext(), "Voice search is not supported on this device", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
