@@ -15,6 +15,12 @@ import com.example.serieshub.utils.Error
 import com.example.serieshub.utils.Loading
 import com.example.serieshub.utils.Success
 import dagger.hilt.android.AndroidEntryPoint
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 
 @AndroidEntryPoint
 class DetailsFragment : Fragment() {
@@ -24,6 +30,22 @@ class DetailsFragment : Fragment() {
 
     private val viewModel: DetailsViewModel by viewModels()
     private lateinit var episodeAdapter: EpisodeAdapter
+
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted: Boolean ->
+        if (isGranted) {
+            viewModel.loadContacts()
+            showContactsBottomSheet()
+        } else {
+            // Check if Android permanently blocked the permission dialog
+            if (!shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS)) {
+                showSettingsDialog()
+            } else {
+                Toast.makeText(requireContext(), "Permission is required to recommend shows.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,7 +59,67 @@ class DetailsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupRecyclerView()
+        setupListeners() // NEW
         observeViewModel()
+    }
+
+    private fun setupListeners() {
+        binding.btnRecommend.setOnClickListener {
+            checkContactsPermission()
+        }
+    }
+
+    private fun checkContactsPermission() {
+        when {
+            ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.READ_CONTACTS
+            ) == PackageManager.PERMISSION_GRANTED -> {
+                viewModel.loadContacts()
+                showContactsBottomSheet()
+            }
+            else -> {
+                requestPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+            }
+        }
+    }
+
+    private fun showSettingsDialog() {
+        android.app.AlertDialog.Builder(requireContext())
+            .setTitle("Permission Required")
+            .setMessage("Contact permission is permanently denied. Please enable it in App Settings to recommend shows to your friends.")
+            .setPositiveButton("Go to Settings") { _, _ ->
+                val intent = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                val uri = Uri.fromParts("package", requireActivity().packageName, null)
+                intent.data = uri
+                startActivity(intent)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showContactsBottomSheet() {
+        val bottomSheet = ContactsBottomSheetFragment { selectedContact ->
+            sendRecommendationMessage(selectedContact)
+        }
+        bottomSheet.show(childFragmentManager, "ContactsBottomSheet")
+    }
+
+    private fun sendRecommendationMessage(contact: com.example.serieshub.ui.model.Contact) {
+        val currentShowName = binding.tvDetailName.text.toString()
+        val message = "Hey ${contact.name}, I highly recommend you watch $currentShowName!"
+
+        // Creating an implicit intent to send an SMS
+        val uri = Uri.parse("smsto:${contact.phoneNumber}")
+        val intent = Intent(Intent.ACTION_SENDTO, uri).apply {
+            putExtra("sms_body", message)
+        }
+
+        try {
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), "No app found to handle messaging", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun setupRecyclerView() {
