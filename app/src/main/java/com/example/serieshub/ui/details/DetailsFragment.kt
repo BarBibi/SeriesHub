@@ -21,6 +21,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.navigation.fragment.findNavController
 
 @AndroidEntryPoint
 class DetailsFragment : Fragment() {
@@ -123,7 +124,10 @@ class DetailsFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        episodeAdapter = EpisodeAdapter()
+        episodeAdapter = EpisodeAdapter { episode ->
+            val action = DetailsFragmentDirections.actionDetailsFragmentToEpisodeDetailsFragment(episode.id)
+            findNavController().navigate(action)
+        }
         binding.rvEpisodes.adapter = episodeAdapter
     }
 

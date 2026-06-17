@@ -41,6 +41,14 @@
         <argument
             android:name="showId"
             app:argType="integer" />
+
+        <action
+            android:id="@+id/action_detailsFragment_to_episodeDetailsFragment"
+            app:destination="@id/episodeDetailsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
 
     <fragment
@@ -55,6 +63,30 @@
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scheduleFragment"
+        android:name="com.example.serieshub.ui.schedule.ScheduleFragment"
+        android:label="Schedule"
+        tools:layout="@layout/fragment_schedule">
+        <action
+            android:id="@+id/action_scheduleFragment_to_episodeDetailsFragment"
+            app:destination="@id/episodeDetailsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/episodeDetailsFragment"
+        android:name="com.example.serieshub.ui.episode.EpisodeDetailsFragment"
+        android:label="Episode Details"
+        tools:layout="@layout/fragment_episode_details">
+        <argument
+            android:name="episodeId"
+            app:argType="integer" />
     </fragment>
 
 </navigation>

@@ -11,4 +11,8 @@ class SeriesRemoteDataSource @Inject constructor(
     suspend fun searchShows(query: String) = getResult { api.searchShows(query) }
     suspend fun getShowDetails(id: Int) = getResult { api.getShowDetails(id) }
     suspend fun getShowEpisodes(id: Int) = getResult { api.getShowEpisodes(id) }
+    suspend fun getSchedule(country: String, date: String) = getResult {
+        api.getSchedule(country, date)
+    }
+    suspend fun getEpisodeDetails(id: Int) = getResult { api.getEpisodeDetails(id) }
 }

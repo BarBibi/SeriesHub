@@ -1,0 +1,44 @@
+package com.example.serieshub.ui.adapter
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.example.serieshub.data.remote.model.ScheduleResponse
+import com.example.serieshub.databinding.ItemScheduleBinding
+
+class ScheduleAdapter(private val onEpisodeClicked: (ScheduleResponse) -> Unit) :
+    ListAdapter<ScheduleResponse, ScheduleAdapter.ScheduleViewHolder>(ScheduleDiffCallback()) {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ScheduleViewHolder {
+        val binding = ItemScheduleBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return ScheduleViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: ScheduleViewHolder, position: Int) {
+        holder.bind(getItem(position))
+    }
+
+    inner class ScheduleViewHolder(private val binding: ItemScheduleBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+
+        init {
+            binding.root.setOnClickListener {
+                val position = bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) onEpisodeClicked(getItem(position))
+            }
+        }
+
+        fun bind(item: ScheduleResponse) {
+            binding.tvAirtime.text = item.airtime
+            binding.tvShowName.text = item.show?.name ?: "Unknown Show"
+            binding.tvEpisodeTitle.text = "S${item.season}E${item.number}: ${item.name}"
+        }
+    }
+
+    class ScheduleDiffCallback : DiffUtil.ItemCallback<ScheduleResponse>() {
+        override fun areItemsTheSame(oldItem: ScheduleResponse, newItem: ScheduleResponse) = oldItem.id == newItem.id
+        override fun areContentsTheSame(oldItem: ScheduleResponse, newItem: ScheduleResponse) = oldItem == newItem
+    }
+}

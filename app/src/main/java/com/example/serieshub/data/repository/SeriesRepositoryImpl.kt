@@ -35,4 +35,8 @@ class SeriesRepositoryImpl @Inject constructor(
     override suspend fun searchShows(query: String) = remoteDataSource.searchShows(query)
     override suspend fun getShowDetails(id: Int) = remoteDataSource.getShowDetails(id)
     override suspend fun getShowEpisodes(id: Int) = remoteDataSource.getShowEpisodes(id)
+
+    override suspend fun getSchedule(country: String, date: String) =
+        remoteDataSource.getSchedule(country, date)
+    suspend fun getEpisodeDetails(id: Int) = remoteDataSource.getEpisodeDetails(id)
 }
