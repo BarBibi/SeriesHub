@@ -3,17 +3,17 @@
     <item
         android:id="@+id/searchFragment"
         android:icon="@android:drawable/ic_menu_search"
-        android:title="Search" />
+        android:title="@string/menu_search" />
     <item
         android:id="@+id/favoritesFragment"
         android:icon="@android:drawable/btn_star"
-        android:title="Favorites" />
+        android:title="@string/menu_favorites" />
     <item
         android:id="@+id/moodFragment"
         android:icon="@android:drawable/ic_menu_sort_by_size"
-        android:title="Mood" />
+        android:title="@string/menu_mood" />
     <item
         android:id="@+id/scheduleFragment"
         android:icon="@android:drawable/ic_menu_today"
-        android:title="Schedule" />
+        android:title="@string/menu_schedule" />
 </menu>

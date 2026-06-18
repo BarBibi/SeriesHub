@@ -43,7 +43,7 @@ class DetailsFragment : Fragment() {
             if (!shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS)) {
                 showSettingsDialog()
             } else {
-                Toast.makeText(requireContext(), "Permission is required to recommend shows.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(com.example.serieshub.R.string.error_permission_required), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -87,15 +87,15 @@ class DetailsFragment : Fragment() {
 
     private fun showSettingsDialog() {
         android.app.AlertDialog.Builder(requireContext())
-            .setTitle("Permission Required")
-            .setMessage("Contact permission is permanently denied. Please enable it in App Settings to recommend shows to your friends.")
-            .setPositiveButton("Go to Settings") { _, _ ->
+            .setTitle(getString(com.example.serieshub.R.string.permission_required_title))
+            .setMessage(getString(com.example.serieshub.R.string.permission_required_message))
+            .setPositiveButton(getString(com.example.serieshub.R.string.go_to_settings)) { _, _ ->
                 val intent = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
                 val uri = Uri.fromParts("package", requireActivity().packageName, null)
                 intent.data = uri
                 startActivity(intent)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(com.example.serieshub.R.string.cancel), null)
             .show()
     }
 
@@ -108,7 +108,7 @@ class DetailsFragment : Fragment() {
 
     private fun sendRecommendationMessage(contact: com.example.serieshub.ui.model.Contact) {
         val currentShowName = binding.tvDetailName.text.toString()
-        val message = "Hey ${contact.name}, I highly recommend you watch $currentShowName!"
+        val message = getString(com.example.serieshub.R.string.recommendation_message_format, contact.name, currentShowName)
 
         // Creating an implicit intent to send an SMS
         val uri = Uri.parse("smsto:${contact.phoneNumber}")
@@ -119,7 +119,7 @@ class DetailsFragment : Fragment() {
         try {
             startActivity(intent)
         } catch (e: Exception) {
-            Toast.makeText(requireContext(), "No app found to handle messaging", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(com.example.serieshub.R.string.no_messaging_app), Toast.LENGTH_SHORT).show()
         }
     }
 

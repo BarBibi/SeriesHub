@@ -1,5 +1,6 @@
 *.iml
 .gradle
+.kotlin
 /local.properties
 /.idea/caches
 /.idea/libraries
@@ -12,4 +13,21 @@
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+
+# Android Studio / IntelliJ
+*.ipr
+*.iws
+out/
+
+# Keystore files
+*.jks
+*.keystore
+
+# Google Services
+google-services.json
+
+# Log files
+*.log
+
+# Memory dumps
+*.hprof

@@ -31,9 +31,15 @@ class ScheduleAdapter(private val onEpisodeClicked: (ScheduleResponse) -> Unit) 
         }
 
         fun bind(item: ScheduleResponse) {
+            val context = binding.root.context
             binding.tvAirtime.text = item.airtime
-            binding.tvShowName.text = item.show?.name ?: "Unknown Show"
-            binding.tvEpisodeTitle.text = "S${item.season}E${item.number}: ${item.name}"
+            binding.tvShowName.text = item.show?.name ?: context.getString(com.example.serieshub.R.string.unknown_show)
+            binding.tvEpisodeTitle.text = context.getString(
+                com.example.serieshub.R.string.season_episode_format,
+                item.season,
+                item.number,
+                item.name
+            )
         }
     }
 

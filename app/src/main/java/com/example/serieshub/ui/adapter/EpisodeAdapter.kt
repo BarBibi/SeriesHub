@@ -33,8 +33,15 @@ class EpisodeAdapter(private val onEpisodeClicked: (Episode) -> Unit) :
         }
 
         fun bind(episode: Episode) {
-            binding.tvEpisodeTitle.text = "S${episode.season}E${episode.number}: ${episode.name}"
-            binding.tvEpisodeSummary.text = episode.summary?.replace(Regex("<.*?>"), "") ?: "No summary"
+            val context = binding.root.context
+            binding.tvEpisodeTitle.text = context.getString(
+                com.example.serieshub.R.string.season_episode_format,
+                episode.season,
+                episode.number,
+                episode.name
+            )
+            binding.tvEpisodeSummary.text = episode.summary?.replace(Regex("<.*?>"), "")
+                ?: context.getString(com.example.serieshub.R.string.no_summary)
         }
     }
 

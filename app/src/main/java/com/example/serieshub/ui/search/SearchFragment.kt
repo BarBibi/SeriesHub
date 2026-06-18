@@ -79,14 +79,14 @@ class SearchFragment : Fragment() {
         binding.tilSearch.setEndIconOnClickListener {
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak now to search...")
+                putExtra(RecognizerIntent.EXTRA_PROMPT, getString(com.example.serieshub.R.string.voice_search_prompt))
                 // Force the recognizer to use English
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
             }
             try {
                 speechRecognizerLauncher.launch(intent)
             } catch (e: ActivityNotFoundException) {
-                Toast.makeText(requireContext(), "Voice search is not supported on this device", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(com.example.serieshub.R.string.voice_search_unsupported), Toast.LENGTH_SHORT).show()
             }
         }
     }

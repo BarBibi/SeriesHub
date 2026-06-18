@@ -37,7 +37,11 @@ class EpisodeDetailsFragment : Fragment() {
                 is Success -> {
                     resource.status.data?.let { episode ->
                         binding.tvEpisodeName.text = episode.name
-                        binding.tvSeasonInfo.text = "Season ${episode.season}, Episode ${episode.number}"
+                        binding.tvSeasonInfo.text = getString(
+                            com.example.serieshub.R.string.season_episode_info,
+                            episode.season,
+                            episode.number
+                        )
                         binding.tvEpisodeSummary.text = episode.summary?.replace(Regex("<.*?>"), "")
 
                         Glide.with(this)

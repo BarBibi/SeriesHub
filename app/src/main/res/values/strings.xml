@@ -1,5 +1,52 @@
 <resources>
     <string name="app_name">SeriesHub</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="search_hint">Search TV Shows…</string>
+    <string name="search_button">Search</string>
+    <string name="voice_search_prompt">Speak now to search…</string>
+    <string name="voice_search_description">Voice Search</string>
+    <string name="voice_search_unsupported">Voice search is not supported on this device</string>
+
+    <string name="favorites_empty_state">No favorite shows yet.</string>
+
+    <string name="episodes_header">Episodes</string>
+    <string name="recommend_button">Recommend to a Friend</string>
+    <string name="season_episode_format">S%1$dE%2$d: %3$s</string>
+    <string name="season_episode_info">Season %1$d, Episode %2$d</string>
+    <string name="no_summary">No summary available</string>
+
+    <string name="schedule_header">Today\'s Schedule</string>
+    <string name="unknown_show">Unknown Show</string>
+
+    <string name="contacts_sheet_title">Select Contact to Recommend</string>
+    <string name="permission_required_title">Permission Required</string>
+    <string name="permission_required_message">Contact permission is permanently denied. Please enable it in App Settings to recommend shows to your friends.</string>
+    <string name="go_to_settings">Go to Settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="permission_denied_toast">Permission denied. Cannot load contacts.</string>
+    <string name="recommendation_message_format">Hey %1$s, I highly recommend you watch %2$s!</string>
+    <string name="no_messaging_app">No app found to handle messaging</string>
+    <string name="favorite_button_description">Favorite Button</string>
+
+    <!-- Menu Items -->
+    <string name="menu_search">Search</string>
+    <string name="menu_favorites">Favorites</string>
+    <string name="menu_mood">Mood</string>
+    <string name="menu_schedule">Schedule</string>
+
+    <!-- Error Messages -->
+    <string name="error_fetch_shows">Failed to fetch shows</string>
+    <string name="error_fetch_search">Failed to fetch search results</string>
+    <string name="error_fetch_moods">Failed to load moods</string>
+    <string name="error_load_contacts">Error loading contacts</string>
+    <string name="error_unknown">Unknown error occurred</string>
+    <string name="error_permission_required">Permission is required to recommend shows.</string>
+
+    <!-- Mood Categories -->
+    <string name="mood_comedy">Need a Laugh? 😂</string>
+    <string name="mood_action">Adrenaline Rush 💥</string>
+    <string name="mood_drama">Bring the Tissues 😭</string>
+    <string name="mood_horror">Sleep is for the Weak 👻</string>
+    <string name="mood_scifi">Beam Me Up 🛸</string>
+    <string name="mood_mystery">Whodunnit? 🕵️</string>
 </resources>

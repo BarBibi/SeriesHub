@@ -4,7 +4,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.serieshub.data.repository.SeriesRepositoryImpl
+import com.example.serieshub.R
+import com.example.serieshub.data.repository.SeriesRepository
 import com.example.serieshub.ui.model.MoodCategory
 import com.example.serieshub.ui.model.ShowUiModel
 import com.example.serieshub.utils.Error
@@ -17,7 +18,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MoodViewModel @Inject constructor(
-    private val repository: SeriesRepositoryImpl
+    private val repository: SeriesRepository
 ) : ViewModel() {
 
     private val _moodCategories = MutableLiveData<Resource<List<MoodCategory>>>()
@@ -35,8 +36,6 @@ class MoodViewModel @Inject constructor(
 
             when (result.status) {
                 is Success -> {
-                    // Note: In TVMaze API, genres are returned inside the Show object.
-                    // We map the raw Show models to ShowUiModels first.
                     val rawShows = result.status.data ?: emptyList()
 
                     val uiModels = rawShows.map { show ->
@@ -48,15 +47,14 @@ class MoodViewModel @Inject constructor(
                         )
                     }
 
-                    // Define categories with humorous titles
                     val categories = listOf(
-                        MoodCategory("Need a Laugh? 😂", uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Comedy") == true }),
-                        MoodCategory("Adrenaline Rush 💥", uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Action") == true }),
-                        MoodCategory("Bring the Tissues 😭", uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Drama") == true }),
-                        MoodCategory("Sleep is for the Weak 👻", uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Horror") == true }),
-                        MoodCategory("Beam Me Up 🛸", uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Science-Fiction") == true }),
-                        MoodCategory("Whodunnit? 🕵️", uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Mystery") == true })
-                    ).filter { it.shows.isNotEmpty() } // Remove empty categories
+                        MoodCategory(R.string.mood_comedy, uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Comedy") == true }),
+                        MoodCategory(R.string.mood_action, uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Action") == true }),
+                        MoodCategory(R.string.mood_drama, uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Drama") == true }),
+                        MoodCategory(R.string.mood_horror, uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Horror") == true }),
+                        MoodCategory(R.string.mood_scifi, uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Science-Fiction") == true }),
+                        MoodCategory(R.string.mood_mystery, uiModels.filter { rawShowById(rawShows, it.id).genres?.contains("Mystery") == true })
+                    ).filter { it.shows.isNotEmpty() }
 
                     _moodCategories.value = Resource.success(categories)
                 }

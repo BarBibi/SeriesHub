@@ -10,7 +10,7 @@
         android:id="@+id/tvScheduleHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Today's Schedule"
+        android:text="@string/schedule_header"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"

@@ -13,7 +13,7 @@
         android:layout_marginEnd="8dp"
         app:endIconMode="custom"
         app:endIconDrawable="@android:drawable/ic_btn_speak_now"
-        app:endIconContentDescription="Voice Search"
+        app:endIconContentDescription="@string/voice_search_description"
         app:layout_constraintEnd_toStartOf="@+id/btnSearch"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -22,7 +22,7 @@
             android:id="@+id/etSearch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Search TV Shows..."
+            android:hint="@string/search_hint"
             android:inputType="text"
             android:maxLines="1" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -31,7 +31,7 @@
         android:id="@+id/btnSearch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Search"
+        android:text="@string/search_button"
         app:layout_constraintBottom_toBottomOf="@+id/tilSearch"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/tilSearch" />

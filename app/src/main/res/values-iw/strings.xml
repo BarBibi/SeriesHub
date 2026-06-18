@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">SeriesHub</string>
+
+    <string name="search_hint">חפש סדרות…</string>
+    <string name="search_button">חיפוש</string>
+    <string name="voice_search_prompt">דבר עכשיו כדי לחפש…</string>
+    <string name="voice_search_description">חיפוש קולי</string>
+    <string name="voice_search_unsupported">חיפוש קולי אינו נתמך במכשיר זה</string>
+
+    <string name="favorites_empty_state">טרם נוספו סדרות למועדפים.</string>
+
+    <string name="episodes_header">פרקים</string>
+    <string name="recommend_button">המלץ לחבר</string>
+    <string name="season_episode_format">עונה %1$d פרק %2$d: %3$s</string>
+    <string name="season_episode_info">עונה %1$d, פרק %2$d</string>
+    <string name="no_summary">אין תקציר זמין</string>
+
+    <string name="schedule_header">לוח שידורים להיום</string>
+    <string name="unknown_show">סדרה לא ידועה</string>
+
+    <string name="contacts_sheet_title">בחר איש קשר להמלצה</string>
+    <string name="permission_required_title">נדרשת הרשאה</string>
+    <string name="permission_required_message">הרשאת הגישה לאנשי קשר נדחתה לצמיתות. אנא אפשר אותה בהגדרות כדי להמליץ על סדרות.</string>
+    <string name="go_to_settings">עבור להגדרות</string>
+    <string name="cancel">ביטול</string>
+    <string name="permission_denied_toast">ההרשאה נדחתה. לא ניתן לטעון אנשי קשר.</string>
+    <string name="recommendation_message_format">היי %1$s, אני ממש ממליץ לך לראות את %2$s!</string>
+    <string name="no_messaging_app">לא נמצאה אפליקציה לשליחת הודעות</string>
+    <string name="favorite_button_description">כפתור מועדפים</string>
+
+    <!-- Menu Items -->
+    <string name="menu_search">חיפוש</string>
+    <string name="menu_favorites">מועדפים</string>
+    <string name="menu_mood">מצב רוח</string>
+    <string name="menu_schedule">לוח שידורים</string>
+
+    <!-- Error Messages -->
+    <string name="error_fetch_shows">נכשל בטעינת סדרות</string>
+    <string name="error_fetch_search">נכשל בטעינת תוצאות חיפוש</string>
+    <string name="error_fetch_moods">נכשל בטעינת מצבי רוח</string>
+    <string name="error_load_contacts">שגיאה בטעינת אנשי קשר</string>
+    <string name="error_unknown">אירעה שגיאה בלתי ידועה</string>
+    <string name="error_permission_required">נדרשת הרשאה כדי להמליץ על סדרות.</string>
+
+    <!-- Mood Categories -->
+    <string name="mood_comedy">צריך לצחוק? 😂</string>
+    <string name="mood_action">אדרנלין בדם 💥</string>
+    <string name="mood_drama">להכין טישו 😭</string>
+    <string name="mood_horror">לישון זה לחלשים 👻</string>
+    <string name="mood_scifi">שגר אותי למעלה 🛸</string>
+    <string name="mood_mystery">מי עשה את זה? 🕵️</string>
+</resources>

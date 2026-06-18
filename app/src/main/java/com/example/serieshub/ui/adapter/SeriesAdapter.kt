@@ -46,10 +46,12 @@ class SeriesAdapter(
         }
 
         fun bind(show: ShowUiModel) {
+            val context = binding.root.context
             binding.tvShowName.text = show.name
 
             // Basic HTML stripping for the summary (TVMaze API returns HTML tags in summary)
-            binding.tvShowSummary.text = show.summary?.replace(Regex("<.*?>"), "") ?: "No summary available"
+            binding.tvShowSummary.text = show.summary?.replace(Regex("<.*?>"), "") 
+                ?: context.getString(R.string.no_summary)
 
             // Set favorite icon state
             val favoriteIcon = if (show.isFavorite) {

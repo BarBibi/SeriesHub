@@ -1,6 +1,8 @@
 package com.example.serieshub.ui.model
 
+import androidx.annotation.StringRes
+
 data class MoodCategory(
-    val title: String,
+    @StringRes val titleResId: Int,
     val shows: List<ShowUiModel>
 )

@@ -31,13 +31,13 @@ class MoodCategoryAdapter(private val onShowClicked: (ShowUiModel) -> Unit) :
         }
 
         fun bind(category: MoodCategory) {
-            binding.tvCategoryTitle.text = category.title
+            binding.tvCategoryTitle.text = binding.root.context.getString(category.titleResId)
             showAdapter.submitList(category.shows)
         }
     }
 
     class CategoryDiffCallback : DiffUtil.ItemCallback<MoodCategory>() {
-        override fun areItemsTheSame(oldItem: MoodCategory, newItem: MoodCategory) = oldItem.title == newItem.title
+        override fun areItemsTheSame(oldItem: MoodCategory, newItem: MoodCategory) = oldItem.titleResId == newItem.titleResId
         override fun areContentsTheSame(oldItem: MoodCategory, newItem: MoodCategory) = oldItem == newItem
     }
 }
