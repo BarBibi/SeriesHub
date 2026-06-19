@@ -33,6 +33,13 @@
     <string name="menu_favorites">מועדפים</string>
     <string name="menu_mood">מצב רוח</string>
     <string name="menu_schedule">לוח שידורים</string>
+    <string name="menu_settings">הגדרות</string>
+
+    <string name="settings_title">הגדרות</string>
+    <string name="theme_selection_title">בחר מצב תצוגה</string>
+    <string name="theme_light">בהיר</string>
+    <string name="theme_dark">כהה</string>
+    <string name="theme_system">ברירת מחדל של המערכת</string>
 
     <!-- Error Messages -->
     <string name="error_fetch_shows">נכשל בטעינת סדרות</string>

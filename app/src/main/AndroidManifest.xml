@@ -17,7 +17,7 @@
         android:theme="@style/Theme.SeriesHub">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

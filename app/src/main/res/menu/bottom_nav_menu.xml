@@ -16,4 +16,8 @@
         android:id="@+id/scheduleFragment"
         android:icon="@android:drawable/ic_menu_today"
         android:title="@string/menu_schedule" />
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@android:drawable/ic_menu_preferences"
+        android:title="@string/menu_settings" />
 </menu>

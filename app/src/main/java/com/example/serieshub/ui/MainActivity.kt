@@ -1,9 +1,10 @@
-package com.example.serieshub
+package com.example.serieshub.ui
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
+import com.example.serieshub.R
 import com.example.serieshub.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 
