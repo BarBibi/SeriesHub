@@ -10,6 +10,14 @@ import com.example.serieshub.R
 import com.example.serieshub.databinding.ItemShowBinding
 import com.example.serieshub.ui.model.ShowUiModel
 
+/**
+ * RecyclerView Adapter for a standard list of TV shows (used in Search and Favorites).
+ *
+ * Supports displaying show metadata, toggling favorite status, and handling clicks.
+ *
+ * @property onShowClicked Callback invoked when a show item is selected.
+ * @property onFavoriteClicked Callback invoked when the favorite (star) button is toggled.
+ */
 class SeriesAdapter(
     private val onShowClicked: (ShowUiModel) -> Unit,
     private val onFavoriteClicked: (ShowUiModel) -> Unit
@@ -26,6 +34,10 @@ class SeriesAdapter(
         holder.bind(getItem(position))
     }
 
+    /**
+     * ViewHolder for a standard show item.
+     * Displays title, sanitized summary, favorite state, and poster image.
+     */
     inner class ShowViewHolder(private val binding: ItemShowBinding) :
         RecyclerView.ViewHolder(binding.root) {
 

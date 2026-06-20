@@ -21,6 +21,12 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.result.contract.ActivityResultContracts
 
+/**
+ * Fragment that provides show search functionality.
+ *
+ * Supports both text-based search and voice-based search using [RecognizerIntent].
+ * Displays a list of results and allows users to toggle the favorite status of any show.
+ */
 @AndroidEntryPoint
 class SearchFragment : Fragment() {
 

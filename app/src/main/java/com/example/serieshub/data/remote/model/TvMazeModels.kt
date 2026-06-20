@@ -2,11 +2,18 @@ package com.example.serieshub.data.remote.model
 
 import com.google.gson.annotations.SerializedName
 
+/**
+ * Wrapper for a search result from TVMaze API.
+ * Contains a relevance [score] and the [show] data.
+ */
 data class SearchResponseItem(
     @SerializedName("score") val score: Double,
     @SerializedName("show") val show: Show
 )
 
+/**
+ * Data model for a TV show from the TVMaze API.
+ */
 data class Show(
     @SerializedName("id") val id: Int,
     @SerializedName("name") val name: String,
@@ -16,6 +23,9 @@ data class Show(
     @SerializedName("genres") val genres: List<String>?
 )
 
+/**
+ * Data model for an episode from the TVMaze API.
+ */
 data class Episode(
     @SerializedName("id") val id: Int,
     @SerializedName("name") val name: String,
@@ -25,11 +35,17 @@ data class Episode(
     @SerializedName("image") val image: ImageDto?
 )
 
+/**
+ * DTO for image URLs provided by TVMaze.
+ */
 data class ImageDto(
     @SerializedName("medium") val medium: String,
     @SerializedName("original") val original: String
 )
 
+/**
+ * DTO for show ratings.
+ */
 data class RatingDto(
     @SerializedName("average") val average: Double?
 )

@@ -11,12 +11,21 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * ViewModel for the Favorites screen.
+ *
+ * It observes the local database for favorite shows and maps the [ShowEntity]
+ * objects to [ShowUiModel] for the UI layer.
+ */
 @HiltViewModel
 class FavoritesViewModel @Inject constructor(
     private val repository: SeriesRepository
 ) : ViewModel() {
 
-    // Automatically observes Room and maps Entity to UI Model
+    /**
+     * Observable list of favorite shows.
+     * Automatically updates when the underlying database changes.
+     */
     val favoriteShows: LiveData<List<ShowUiModel>> = repository.getFavoriteShows().map { entities ->
         entities.map { entity ->
             ShowUiModel(
@@ -29,6 +38,9 @@ class FavoritesViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Removes a show from the favorites database.
+     */
     fun removeFromFavorites(show: ShowUiModel) {
         viewModelScope.launch {
             val entity = ShowEntity(

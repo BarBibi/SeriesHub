@@ -12,6 +12,12 @@ import com.example.serieshub.ui.adapter.SeriesAdapter
 import com.example.serieshub.ui.viewmodel.FavoritesViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * Fragment that displays the user's list of favorite TV shows.
+ *
+ * Shows are retrieved from the local Room database. Users can navigate to details
+ * or remove a show from their favorites directly from this screen.
+ */
 @AndroidEntryPoint
 class FavoritesFragment : Fragment() {
 

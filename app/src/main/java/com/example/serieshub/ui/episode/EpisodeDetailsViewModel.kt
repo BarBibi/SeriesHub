@@ -12,6 +12,14 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * ViewModel for the Episode Details screen.
+ *
+ * It manages the state and data fetching for a specific episode identified by [episodeId].
+ *
+ * @property repository Data repository for episode information.
+ * @property savedStateHandle Handle to access the "episodeId" navigation argument.
+ */
 @HiltViewModel
 class EpisodeDetailsViewModel @Inject constructor(
     private val repository: SeriesRepositoryImpl,
@@ -20,6 +28,7 @@ class EpisodeDetailsViewModel @Inject constructor(
 
     private val episodeId: Int = savedStateHandle.get<Int>("episodeId") ?: 0
 
+    /** Observable [Resource] containing episode details. */
     private val _episodeDetails = MutableLiveData<Resource<Episode>>()
     val episodeDetails: LiveData<Resource<Episode>> = _episodeDetails
 
@@ -27,6 +36,9 @@ class EpisodeDetailsViewModel @Inject constructor(
         fetchEpisodeDetails()
     }
 
+    /**
+     * Fetches detailed information for the current episode.
+     */
     private fun fetchEpisodeDetails() {
         if (episodeId == 0) return
         _episodeDetails.value = Resource.loading()

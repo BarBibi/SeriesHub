@@ -15,6 +15,14 @@ import com.example.serieshub.utils.Loading
 import com.example.serieshub.utils.Success
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
+/**
+ * A [BottomSheetDialogFragment] that displays a list of device contacts.
+ *
+ * This fragment allows the user to select a contact to whom they wish to recommend a show.
+ * It shares the [DetailsViewModel] of its parent fragment to access the loaded contacts.
+ *
+ * @property onContactSelected Callback invoked when a contact is picked from the list.
+ */
 class ContactsBottomSheetFragment(
     private val onContactSelected: (Contact) -> Unit
 ) : BottomSheetDialogFragment() {

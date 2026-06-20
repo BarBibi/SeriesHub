@@ -8,6 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.serieshub.data.remote.model.Episode
 import com.example.serieshub.databinding.ItemEpisodeBinding
 
+/**
+ * RecyclerView Adapter for displaying a list of episodes for a TV show.
+ *
+ * @property onEpisodeClicked Callback invoked when an episode is selected.
+ */
 class EpisodeAdapter(private val onEpisodeClicked: (Episode) -> Unit) :
     ListAdapter<Episode, EpisodeAdapter.EpisodeViewHolder>(EpisodeDiffCallback()) {
 
@@ -20,6 +25,10 @@ class EpisodeAdapter(private val onEpisodeClicked: (Episode) -> Unit) :
         holder.bind(getItem(position))
     }
 
+    /**
+     * ViewHolder for episode items.
+     * Displays season/episode number, title, and a sanitized summary.
+     */
     inner class EpisodeViewHolder(private val binding: ItemEpisodeBinding) :
         RecyclerView.ViewHolder(binding.root) {
 

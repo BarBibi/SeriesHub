@@ -9,6 +9,14 @@ import com.example.serieshub.databinding.ItemMoodCategoryBinding
 import com.example.serieshub.ui.model.MoodCategory
 import com.example.serieshub.ui.model.ShowUiModel
 
+/**
+ * RecyclerView Adapter for a list of mood categories.
+ *
+ * Each category (item) contains a horizontal RecyclerView of shows, managed
+ * by a nested [MoodShowAdapter].
+ *
+ * @property onShowClicked Callback passed down to [MoodShowAdapter] to handle show selection.
+ */
 class MoodCategoryAdapter(private val onShowClicked: (ShowUiModel) -> Unit) :
     ListAdapter<MoodCategory, MoodCategoryAdapter.CategoryViewHolder>(CategoryDiffCallback()) {
 
@@ -21,6 +29,10 @@ class MoodCategoryAdapter(private val onShowClicked: (ShowUiModel) -> Unit) :
         holder.bind(getItem(position))
     }
 
+    /**
+     * ViewHolder for a mood category.
+     * Manages a title and a horizontal RecyclerView of shows.
+     */
     inner class CategoryViewHolder(private val binding: ItemMoodCategoryBinding) :
         RecyclerView.ViewHolder(binding.root) {
 

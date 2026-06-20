@@ -16,6 +16,15 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * ViewModel responsible for managing the state and logic of the Search screen.
+ *
+ * Handles fetching default shows, searching for specific shows, and toggling favorite status.
+ * It uses a [MediatorLiveData] to combine search results from the network with local favorite
+ * status to provide a unified [ShowUiModel] list to the UI.
+ *
+ * @property repository The [SeriesRepository] used for data operations.
+ */
 @HiltViewModel
 class SearchViewModel @Inject constructor(
     private val repository: SeriesRepository
@@ -24,6 +33,10 @@ class SearchViewModel @Inject constructor(
     private val _searchResource = MutableLiveData<Resource<List<ShowUiModel>>>()
     private val favoriteShows = repository.getFavoriteShows()
 
+    /**
+     * Unified stream of search results that automatically updates when either
+     * the search results change or the local favorites list is modified.
+     */
     val searchResults = MediatorLiveData<Resource<List<ShowUiModel>>>().apply {
         addSource(_searchResource) { resource ->
             value = combineSearchAndFavorites(resource, favoriteShows.value)
@@ -33,6 +46,9 @@ class SearchViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Combines search results with the current favorites to set the [ShowUiModel.isFavorite] flag correctly.
+     */
     private fun combineSearchAndFavorites(
         searchResource: Resource<List<ShowUiModel>>?,
         favorites: List<ShowEntity>?
@@ -52,6 +68,9 @@ class SearchViewModel @Inject constructor(
         fetchDefaultShows()
     }
 
+    /**
+     * Fetches a default list of shows to display when the search query is empty.
+     */
     private fun fetchDefaultShows() {
         _searchResource.value = Resource.loading()
 
@@ -81,6 +100,10 @@ class SearchViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Initiates a search for shows based on the provided [query].
+     * If the query is blank, it falls back to fetching default shows.
+     */
     fun searchShows(query: String) {
         if (query.isBlank()) {
             fetchDefaultShows()
@@ -115,6 +138,10 @@ class SearchViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Toggles the favorite status of a show.
+     * Adds the show to the local database if it's not a favorite, otherwise removes it.
+     */
     fun toggleFavorite(show: ShowUiModel) {
         viewModelScope.launch {
             val entity = ShowEntity(

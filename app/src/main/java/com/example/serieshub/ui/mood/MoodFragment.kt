@@ -16,6 +16,12 @@ import com.example.serieshub.utils.Loading
 import com.example.serieshub.utils.Success
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * Fragment that allows users to discover shows based on their "mood" or genre.
+ *
+ * Displays a vertical list of categories (e.g., "Need a Laugh?"), where each
+ * category contains a horizontal list of relevant TV shows.
+ */
 @AndroidEntryPoint
 class MoodFragment : Fragment() {
 

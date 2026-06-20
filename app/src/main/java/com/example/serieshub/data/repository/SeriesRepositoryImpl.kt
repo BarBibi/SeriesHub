@@ -9,6 +9,15 @@ import com.example.serieshub.utils.performFetchingAndSaving
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Concrete implementation of [SeriesRepository].
+ *
+ * This class coordinates data flow between the [SeriesRemoteDataSource] (API) and
+ * the [ShowDao] (Local DB). It is the single source of truth for the rest of the application.
+ *
+ * @property remoteDataSource Provider for data from the TVMaze API.
+ * @property localDataSource Provider for data from the local Room database.
+ */
 @Singleton
 class SeriesRepositoryImpl @Inject constructor(
     private val remoteDataSource: SeriesRemoteDataSource,

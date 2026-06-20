@@ -9,13 +9,22 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * A utility class that interacts with the Android [ContactsContract] API.
+ *
+ * It provides methods to fetch the device's contacts for the recommendation feature.
+ */
 @Singleton
 class ContactProvider @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     /**
-     * Fetches the contacts from the device's database.
-     * Runs on the IO dispatcher since it performs database I/O operations.
+     * Fetches all contacts that have at least one phone number.
+     *
+     * Queries the [ContactsContract.CommonDataKinds.Phone.CONTENT_URI] and returns
+     * a list of [Contact] objects, filtered for uniqueness.
+     *
+     * @return A list of unique contacts sorted by name.
      */
     suspend fun getContacts(): List<Contact> = withContext(Dispatchers.IO) {
         val contactsList = mutableListOf<Contact>()

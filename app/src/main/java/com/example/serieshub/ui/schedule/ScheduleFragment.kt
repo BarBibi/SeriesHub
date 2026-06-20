@@ -15,6 +15,11 @@ import com.example.serieshub.utils.Loading
 import com.example.serieshub.utils.Success
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * Fragment that displays the TV broadcast schedule for the current day.
+ *
+ * It provides a list of shows airing today, including their network and air time.
+ */
 @AndroidEntryPoint
 class ScheduleFragment : Fragment() {
 

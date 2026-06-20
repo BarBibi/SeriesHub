@@ -13,6 +13,11 @@ import com.example.serieshub.utils.Error
 import com.example.serieshub.utils.Success
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * Fragment that displays detailed information about a specific TV show episode.
+ *
+ * Shows the episode name, season/number info, summary, and an original image if available.
+ */
 @AndroidEntryPoint
 class EpisodeDetailsFragment : Fragment() {
 

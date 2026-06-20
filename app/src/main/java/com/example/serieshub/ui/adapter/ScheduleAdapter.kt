@@ -8,6 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.serieshub.data.remote.model.ScheduleResponse
 import com.example.serieshub.databinding.ItemScheduleBinding
 
+/**
+ * RecyclerView Adapter for the daily TV schedule.
+ *
+ * @property onEpisodeClicked Callback invoked when a schedule item (episode) is selected.
+ */
 class ScheduleAdapter(private val onEpisodeClicked: (ScheduleResponse) -> Unit) :
     ListAdapter<ScheduleResponse, ScheduleAdapter.ScheduleViewHolder>(ScheduleDiffCallback()) {
 
@@ -20,6 +25,10 @@ class ScheduleAdapter(private val onEpisodeClicked: (ScheduleResponse) -> Unit) 
         holder.bind(getItem(position))
     }
 
+    /**
+     * ViewHolder for a schedule item.
+     * Displays air time, show name, and episode identifiers (S#E#).
+     */
     inner class ScheduleViewHolder(private val binding: ItemScheduleBinding) :
         RecyclerView.ViewHolder(binding.root) {
 

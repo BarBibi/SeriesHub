@@ -23,6 +23,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 
+/**
+ * Fragment that displays detailed information about a TV show.
+ *
+ * It includes show metadata (name, summary, poster), a list of episodes, and
+ * a recommendation feature that allows sharing the show with system contacts.
+ *
+ * Handles runtime permissions for [Manifest.permission.READ_CONTACTS].
+ */
 @AndroidEntryPoint
 class DetailsFragment : Fragment() {
 

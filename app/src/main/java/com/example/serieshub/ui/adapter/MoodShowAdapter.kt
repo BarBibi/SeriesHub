@@ -9,6 +9,11 @@ import com.bumptech.glide.Glide
 import com.example.serieshub.databinding.ItemShowHorizontalBinding
 import com.example.serieshub.ui.model.ShowUiModel
 
+/**
+ * RecyclerView Adapter for a horizontal list of shows within a mood category.
+ *
+ * @property onShowClicked Callback invoked when a show is selected.
+ */
 class MoodShowAdapter(private val onShowClicked: (ShowUiModel) -> Unit) :
     ListAdapter<ShowUiModel, MoodShowAdapter.ShowViewHolder>(ShowDiffCallback()) {
 
@@ -21,6 +26,10 @@ class MoodShowAdapter(private val onShowClicked: (ShowUiModel) -> Unit) :
         holder.bind(getItem(position))
     }
 
+    /**
+     * ViewHolder for a show item in horizontal layout.
+     * Displays the show's name and poster using Glide.
+     */
     inner class ShowViewHolder(private val binding: ItemShowHorizontalBinding) :
         RecyclerView.ViewHolder(binding.root) {
 

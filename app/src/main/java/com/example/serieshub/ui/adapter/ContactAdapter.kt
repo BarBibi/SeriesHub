@@ -8,6 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.serieshub.databinding.ItemContactBinding
 import com.example.serieshub.ui.model.Contact
 
+/**
+ * RecyclerView Adapter for displaying a list of device contacts.
+ *
+ * @property onContactClicked Callback invoked when a contact item is clicked.
+ */
 class ContactAdapter(private val onContactClicked: (Contact) -> Unit) :
     ListAdapter<Contact, ContactAdapter.ContactViewHolder>(ContactDiffCallback()) {
 
@@ -20,6 +25,10 @@ class ContactAdapter(private val onContactClicked: (Contact) -> Unit) :
         holder.bind(getItem(position))
     }
 
+    /**
+     * ViewHolder for contact items.
+     * Displays the contact's name and primary phone number.
+     */
     inner class ContactViewHolder(private val binding: ItemContactBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
