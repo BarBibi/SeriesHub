@@ -1,4 +1,4 @@
-# 📺 SeriesHub
+# SeriesHub
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
 [![Android SDK](https://img.shields.io/badge/API-24%2B-brightgreen.svg?style=flat&logo=android)](https://developer.android.com/about/dashboards)
