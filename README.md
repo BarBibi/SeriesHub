@@ -8,19 +8,19 @@ SeriesHub is a modern, high-performance Android application built with Kotlin, f
 
 ---
 
-## 🚀 Features
+## Features
 
-*   **🔍 Advanced Search:** Fast and responsive search for TV shows with support for **Native Voice Search** (`RecognizerIntent`).
-*   **⭐ Favorites Management:** Persist your favorite shows locally using **Room Database** for offline access.
-*   **🎭 Mood-Based Discovery:** A unique feature that categorizes shows by genres like "Need a Laugh? 😂" or "Adrenaline Rush 💥".
-*   **📅 Daily Schedule:** Real-time access to the current day's broadcasting schedule across various networks.
-*   **📖 Rich Metadata:** Detailed views for series and individual episodes, including high-res imagery, summaries, and air dates.
-*   **📱 Contact Recommendations:** Seamlessly recommend shows to friends via SMS using `ContentResolver` to access device contacts.
-*   **🌍 Localization:** Full support for **English** and **Hebrew**, including complete **RTL (Right-to-Left)** layout support.
+*   **Advanced Search:** Fast and responsive search for TV shows with support for **Native Voice Search** (`RecognizerIntent`).
+*   **Favorites Management:** Persist your favorite shows locally using **Room Database** for offline access.
+*   **Mood-Based Discovery:** A unique feature that categorizes shows by genres like "Need a Laugh? 😂" or "Adrenaline Rush 💥".
+*   **Daily Schedule:** Real-time access to the current day's broadcasting schedule across various networks.
+*   **Rich Metadata:** Detailed views for series and individual episodes, including high-res imagery, summaries, and air dates.
+*   **Contact Recommendations:** Seamlessly recommend shows to friends via SMS using `ContentResolver` to access device contacts.
+*   **Localization:** Full support for **English** and **Hebrew**, including complete **RTL (Right-to-Left)** layout support.
 
 ---
 
-## 🏗 Architecture & Project Structure
+## Architecture & Project Structure
 
 The project follows the **Clean Architecture** principles and **MVVM**, ensuring separation of concerns, testability, and maintainability.
 
@@ -36,7 +36,7 @@ The project follows the **Clean Architecture** principles and **MVVM**, ensuring
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 *   **Language:** [Kotlin](https://kotlinlang.org/) (Coroutines for async operations)
 *   **Dependency Injection:** [Dagger-Hilt](https://dagger.dev/hilt/)
@@ -49,7 +49,7 @@ The project follows the **Clean Architecture** principles and **MVVM**, ensuring
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 ### Search
 <img src="screenshots/search.png" width="300"/>
@@ -74,7 +74,7 @@ The project follows the **Clean Architecture** principles and **MVVM**, ensuring
 
 ---
 
-## ⚙️ Setup & Installation
+## Setup & Installation
 
 1.  **Clone the Repo:**
     ```bash
@@ -86,14 +86,14 @@ The project follows the **Clean Architecture** principles and **MVVM**, ensuring
 
 ---
 
-## 🔐 Permissions
+## Permissions
 
 *   `INTERNET`: To fetch data from TVMaze.
 *   `READ_CONTACTS`: To allow show recommendations. Requested at runtime with a user-friendly explanation if denied.
 
 ---
 
-## ✍️ Authors
+## Authors
 
 *   [**Bar Bibi**](https://github.com/BarBibi)
 *   [**Ido Levi**](https://github.com/Levi-Ido08)
